@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<section class="border-b border-border bg-background">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+    <p class="font-mono type-label text-accent-foreground">Independent studio · London</p>
+    <h1 class="mt-8 max-w-5xl font-display type-d4 text-balance">Brands that can <span class="text-primary">carry weight.</span></h1>
+    <div class="mt-10 grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-end"><p class="max-w-2xl type-lead text-muted-foreground">Identity, systems and websites for organisations with something real at stake.</p><dl class="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4 lg:grid-cols-2"><div class="bg-card p-4"><dt class="font-mono type-label text-muted-foreground">Founded</dt><dd class="mt-2 font-display type-d1">2016</dd></div><div class="bg-card p-4"><dt class="font-mono type-label text-muted-foreground">Studio</dt><dd class="mt-2 font-display type-d1">12 people</dd></div><div class="bg-card p-4"><dt class="font-mono type-label text-muted-foreground">Projects</dt><dd class="mt-2 font-display type-d1">31</dd></div><div class="bg-card p-4"><dt class="font-mono type-label text-muted-foreground">Next opening</dt><dd class="mt-2 font-display type-d1">November</dd></div></dl></div>
+  </div>
+</section>
+<section class="border-b border-border bg-muted"><div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12"><p class="font-mono type-label text-muted-foreground">Thirty-one companies since 2016</p><ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4">{% for client in clients %}<li class="font-display type-d1 text-secondary-foreground">{{ client }}</li>{% endfor %}</ul></div></section>
+<section class="border-b border-border bg-background"><div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12"><p class="font-mono type-label text-accent-foreground">Selected work</p><h2 class="mt-4 font-display type-d3">Four projects explain the studio.</h2>{% include "components/work-list.html" %}</div></section>
+<section class="border-b border-border bg-muted"><div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12"><p class="font-mono type-label text-accent-foreground">Services</p><h2 class="mt-4 font-display type-d3">Six things we do.</h2>{% include "components/services.html" %}</div></section>
+{% include "components/cta.html" %}
+{% endblock %}

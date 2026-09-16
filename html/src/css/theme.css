@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "../../../src/theme.css";
+@source "../**/*.html";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-themed: var(--radius);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@font-face { font-family: "Fraunces HTML"; src: url("./fonts/Fraunces-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Archivo HTML"; src: url("./fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono HTML"; src: url("./fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono HTML"; src: url("./fonts/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root, .tt-foundry { --font-fraunces: "Fraunces HTML"; --font-archivo: "Archivo HTML"; --font-plex-mono: "IBM Plex Mono HTML"; }
+html { color-scheme: light; scroll-behavior: smooth; }
+html.dark { color-scheme: dark; }
+body { min-width: 320px; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+html:not(.dark) [data-theme-icon="light"], html.dark [data-theme-icon="dark"] { display: none; }
+/* Reduced motion is authored, not swept up: the only transitions this edition
+   ships are the shared state ramps, and the imported src/theme.css already
+   zeroes those under the same query. A blanket `* { transition-duration: … }
+   !important` guard was here until 2.9.2 and is the form the motion contract
+   rules out — it overrides rules nobody inspected and cannot be reasoned about
+   per element. What survives is the one thing the ramps do not cover: the
+   smooth in-page scroll declared above. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

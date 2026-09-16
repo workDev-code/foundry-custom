@@ -1,0 +1,15 @@
+{
+  "slug": "foundry",
+  "engine": "nunjucks",
+  "runtime": "vanilla",
+  "routes": [
+    "index.html",
+    "work/index.html",
+    "services/index.html",
+    "team/index.html",
+    "contact/index.html",
+    "journal/index.html",
+    "legal/index.html",
+    "components/index.html"
+  ]
+}

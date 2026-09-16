@@ -1,0 +1,11 @@
+<ol class="mt-12 border-t border-border">
+  {% for project in projects %}
+  <li id="{{ project.slug }}" class="border-b border-border py-10 scroll-mt-24">
+    <article class="grid gap-7 lg:grid-cols-[4rem_1fr_19rem] lg:gap-10">
+      <span class="font-mono type-lead text-accent-foreground">{{ project.index }}</span>
+      <div><p class="font-mono type-label text-muted-foreground">{{ project.sector }} · {{ project.year }}</p><h2 class="mt-3 font-display type-d2">{{ project.client }}</h2><p class="mt-5 max-w-2xl type-body text-muted-foreground">{{ project.summary }}</p><p class="mt-5 type-small"><strong>Constraint:</strong> {{ project.constraint }}</p><ul class="mt-6 flex flex-wrap gap-2" aria-label="Disciplines">{% for discipline in project.disciplines %}<li class="rounded-themed border border-border bg-secondary px-3 py-1 font-mono type-label text-secondary-foreground">{{ discipline }}</li>{% endfor %}</ul></div>
+      <div><img src="{{ root }}assets/images/{{ project.image }}" alt="{{ project.alt }}" width="1200" height="900" loading="lazy" class="aspect-[4/3] w-full rounded-themed object-cover"><dl class="mt-5 grid gap-3 border-t border-border pt-4"><div><dt class="font-mono type-label text-muted-foreground">Duration</dt><dd class="mt-1">{{ project.duration }}</dd></div><div><dt class="font-mono type-label text-muted-foreground">Outcome</dt><dd class="mt-1">{{ project.outcome }}</dd></div></dl></div>
+    </article>
+  </li>
+  {% endfor %}
+</ol>

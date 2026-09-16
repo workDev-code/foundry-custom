@@ -1,0 +1,5 @@
+<ul class="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+  {% for person in team %}
+  <li class="bg-card p-5"><img src="{{ root }}assets/images/{{ person.image }}" alt="{{ person.alt }}" width="1200" height="900" loading="lazy" class="aspect-[4/3] w-full rounded-themed object-cover"><h2 class="mt-6 font-display type-d1">{{ person.name }}</h2><p class="mt-2 font-mono type-label text-muted-foreground">{{ person.role }}</p><dl class="mt-5 grid grid-cols-2 gap-4 border-t border-border pt-4 type-small"><div><dt class="font-mono type-label text-muted-foreground">Since</dt><dd class="mt-1">{{ person.since }}</dd></div><div><dt class="font-mono type-label text-muted-foreground">Focus</dt><dd class="mt-1">{{ person.focus }}</dd></div></dl></li>
+  {% endfor %}
+</ul>

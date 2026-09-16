@@ -1,0 +1,11 @@
+{% from "components/icons.html" import icon %}
+<section id="contact" class="border-b border-border bg-background">
+  <div class="mx-auto max-w-5xl px-5 py-20 sm:px-8 lg:py-28">
+    <div class="rounded-themed border border-border bg-accent p-8 sm:p-12">
+      <p class="font-mono type-label text-accent-foreground">New business</p>
+      <h2 class="mt-5 max-w-2xl font-display type-d3">Tell us what you’re building.</h2>
+      <p class="mt-6 max-w-2xl type-lead text-muted-foreground">Bring the unfinished version. We will tell you whether we are the right studio.</p>
+      <div class="mt-8 flex flex-wrap gap-3"><a href="mailto:{{ site.email }}" class="ramp-primary inline-flex min-h-11 items-center gap-2 rounded-themed border border-primary px-5 font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{{ icon("mail") }} Email the studio</a><a href="{{ root }}services/" class="ramp-quiet inline-flex min-h-11 items-center gap-2 rounded-themed border border-border px-5 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Read the ledger {{ icon("arrow-right") }}</a></div>
+    </div>
+  </div>
+</section>

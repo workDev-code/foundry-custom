@@ -1,0 +1,50 @@
+{
+  "site": {
+    "name": "Foundry",
+    "email": "hello@foundry.studio",
+    "availability": "Booking from November",
+    "description": "A twelve-person brand and digital studio in a railway arch in Bermondsey."
+  },
+  "navigation": [
+    { "label": "Work", "path": "work/" },
+    { "label": "Services", "path": "services/" },
+    { "label": "Studio", "path": "team/" },
+    { "label": "Journal", "path": "journal/" }
+  ],
+  "clients": ["Halcyon Rail", "Marlow & Kite", "Northbank", "Verity Health", "Aldous Coffee", "Tessellate", "Field & Furrow", "Ostrom Capital"],
+  "projects": [
+    {
+      "slug": "halcyon-rail", "index": "01", "client": "Halcyon Rail", "sector": "Overnight rail · Zürich", "year": "2026", "duration": "11 weeks", "disciplines": ["Naming", "Identity", "Wayfinding"], "summary": "Naming, identity and livery for Europe’s first all-night sleeper network.", "constraint": "The livery had to fit the coachbuilder’s fixed panel spec.", "outcome": "+34% berth bookings", "image": "case-halcyon.jpg", "alt": "Painted livery panels beside a folded carriage drawing and paint-chip fan"
+    },
+    {
+      "slug": "marlow-and-kite", "index": "02", "client": "Marlow & Kite", "sector": "Bookbinding · London", "year": "2025", "duration": "10 weeks", "disciplines": ["Identity", "E-commerce", "Packaging"], "summary": "A forty-one-year-old bookbinder rebuilt for people who buy at midnight.", "constraint": "The hand-drawn 1984 wordmark had to remain.", "outcome": "61% of revenue online", "image": "case-marlow.jpg", "alt": "Bookbinding samples, packaging papers and a retained hand-drawn wordmark"
+    },
+    {
+      "slug": "northbank", "index": "03", "client": "Northbank", "sector": "Housing · Manchester", "year": "2025", "duration": "8 weeks", "disciplines": ["Strategy", "Identity", "Digital"], "summary": "A housing group made legible across neighbourhood teams and resident services.", "constraint": "Every service had to work in print before it worked online.", "outcome": "42 services, one system", "image": "case-northbank.jpg", "alt": "Housing service cards and a modular printed identity system"
+    },
+    {
+      "slug": "verity-health", "index": "04", "client": "Verity Health", "sector": "Health technology · London", "year": "2024", "duration": "7 weeks", "disciplines": ["Design system", "Product", "Build"], "summary": "A clinical product system that gave engineers one answer for every interface decision.", "constraint": "The system had to preserve the existing clinical workflow.", "outcome": "Shipping time down 38%", "image": "case-verity.jpg", "alt": "Clinical interface components printed as a structured design system"
+    }
+  ],
+  "services": [
+    { "index": "01", "name": "Brand identity", "price": "from £8k", "duration": "4–6 weeks", "summary": "Wordmark, palette, type system and the rules that keep it coherent." },
+    { "index": "02", "name": "Naming and verbal identity", "price": "from £4k", "duration": "2–3 weeks", "summary": "A screened name and a voice that survives legal review." },
+    { "index": "03", "name": "Design systems", "price": "from £14k", "duration": "6–8 weeks", "summary": "Tokens, components and documentation engineers will use." },
+    { "index": "04", "name": "Websites", "price": "from £18k", "duration": "8–12 weeks", "summary": "Designed, built and handed over with a CMS." },
+    { "index": "05", "name": "Editorial and print", "price": "from £5k", "duration": "2–4 weeks", "summary": "Reports, catalogues and print systems made to repeat." },
+    { "index": "06", "name": "Studio retainer", "price": "£6k / month", "duration": "rolling", "summary": "A standing day each week with one month’s notice." }
+  ],
+  "team": [
+    { "name": "Nadia Okonkwo", "role": "Founder and Creative Director", "since": "2016", "focus": "Identity, art direction", "image": "team-nadia-okonkwo.jpg", "alt": "Nadia Okonkwo reviewing blank identity proofs at a plywood trestle" },
+    { "name": "Ines Ferreira", "role": "Strategy Director", "since": "2018", "focus": "Positioning, naming", "image": "team-ines-ferreira.jpg", "alt": "Ines Ferreira sorting interview cards across a strategy sheet" },
+    { "name": "Milo Vance", "role": "Design Director", "since": "2019", "focus": "Logotype, layout", "image": "team-milo-vance.jpg", "alt": "Milo Vance checking an abstract type proof with a loupe" },
+    { "name": "Priya Raman", "role": "Principal Engineer", "since": "2021", "focus": "Design systems, front-end", "image": "team-priya-raman.jpg", "alt": "Priya Raman arranging printed component sheets at a trestle table" },
+    { "name": "Callum Reid", "role": "Type and Motion", "since": "2022", "focus": "Lettering, motion", "image": "team-callum-reid.jpg", "alt": "Callum Reid handling cut letterform shapes and storyboard cards" },
+    { "name": "Sofia Brandt", "role": "Studio Director", "since": "2020", "focus": "Production, print", "image": "team-sofia-brandt.jpg", "alt": "Sofia Brandt placing a schedule card on the production wall" }
+  ],
+  "faqs": [
+    { "question": "What does a project cost?", "answer": "Most identity engagements start at £8,000. Paid discovery is £2,400 and is credited against the project." },
+    { "question": "Who works on the project?", "answer": "The people named in the proposal stay on the work. We do not sell a senior team and substitute it later." },
+    { "question": "Can you work with our engineers?", "answer": "Yes. Design systems and websites include a working handover with the team that will maintain them." }
+  ]
+}

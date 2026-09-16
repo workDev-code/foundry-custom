@@ -1,0 +1,10 @@
+<footer class="bg-foreground text-background">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:px-12">
+    <div><p class="font-display type-d2"><span data-brand-name>{{ site.name }}</span></p><p class="mt-4 max-w-md type-small opacity-75">{{ site.description }}</p></div>
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-4 font-mono type-label">
+      {% for item in navigation %}<a href="{{ root }}{{ item.path }}" class="rounded-themed underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{{ item.label }}</a>{% endfor %}
+      <a href="{{ root }}contact/" class="rounded-themed underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Contact</a>
+      <a href="{{ root }}legal/" class="rounded-themed underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Legal</a>
+    </nav>
+  </div>
+</footer>

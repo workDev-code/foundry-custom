@@ -1,0 +1,17 @@
+{
+  "data": "src/data/site.json",
+  "routes": [
+    { "template": "pages/index.html", "output": "index.html", "title": "Foundry" },
+    { "template": "pages/work.html", "output": "work/index.html", "title": "Work" },
+    { "template": "pages/services.html", "output": "services/index.html", "title": "Services" },
+    { "template": "pages/team.html", "output": "team/index.html", "title": "Studio" },
+    { "template": "pages/contact.html", "output": "contact/index.html", "title": "Contact" },
+    { "template": "pages/journal.html", "output": "journal/index.html", "title": "Journal" },
+    { "template": "pages/legal.html", "output": "legal/index.html", "title": "Legal" },
+    { "template": "pages/components.html", "output": "components/index.html", "title": "The parts" }
+  ],
+  "assets": [
+    { "from": "src/assets", "to": "assets/images" },
+    { "from": "src/fonts", "to": "assets/fonts" }
+  ]
+}

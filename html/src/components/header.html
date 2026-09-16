@@ -1,0 +1,28 @@
+{% from "components/icons.html" import icon %}
+<header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+  <div class="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+    <a href="{{ root }}" class="rounded-themed font-display type-d1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"><span data-brand-name>{{ site.name }}</span></a>
+    <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
+      {% for item in navigation %}<a href="{{ root }}{{ item.path }}" class="rounded-themed font-mono type-label text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{{ item.label }}</a>{% endfor %}
+    </nav>
+    <div class="flex items-center gap-3">
+      <span class="hidden font-mono type-label text-muted-foreground lg:inline">{{ site.availability }}</span>
+      <button type="button" data-theme-toggle class="ramp-quiet inline-flex min-h-10 items-center gap-2 rounded-themed border border-border px-3 font-mono type-label focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-pressed="false"><span data-theme-icon="dark">{{ icon("moon") }}</span><span data-theme-icon="light">{{ icon("sun") }}</span><span data-theme-label>Dark mode</span></button>
+      {#- The menu is `ui/accordion-disclosure`: the same native <details> it has
+          always been, with the row it was missing. `_tt/accordion-disclosure.js`
+          closes it on Escape and puts focus back on the control, which is what
+          a positioned panel over content owes a keyboard reader. Outside-press
+          dismissal is still absent and is declared in AGENTS.md rather than
+          implied. -#}
+      <div class="md:hidden">
+        <details data-part="accordion-disclosure" class="group relative">
+          <summary data-part="accordion-disclosure-trigger" class="ramp-quiet flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-themed border border-border px-3 font-mono type-label focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><span data-part="accordion-disclosure-marker" class="flex shrink-0">{{ icon("menu", "size-4 group-open:hidden") }}{{ icon("x", "size-4 hidden group-open:block") }}</span><span data-part="accordion-disclosure-label">Menu</span></summary>
+          <nav data-part="accordion-disclosure-region" aria-label="Mobile" class="absolute right-0 mt-2 grid min-w-48 gap-1 rounded-themed border border-border bg-card p-2 shadow-sheet">
+            {% for item in navigation %}<a href="{{ root }}{{ item.path }}" class="ramp-quiet rounded-themed px-4 py-3 type-small focus-visible:outline-2 focus-visible:outline-ring">{{ item.label }}</a>{% endfor %}
+            <a href="{{ root }}contact/" class="ramp-quiet rounded-themed px-4 py-3 type-small focus-visible:outline-2 focus-visible:outline-ring">Start a project</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>

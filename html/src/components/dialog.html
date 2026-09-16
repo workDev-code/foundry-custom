@@ -1,0 +1,43 @@
+{% from "components/icons.html" import icon %}
+{#- Foundry's modal plate, HTML edition.
+
+    The graph below belongs to `ui/dialog` and is library-owned: the veil carries
+    `data-part="dialog"` and the `hidden` attribute, the scrim is a real
+    `<button type="button" tabindex="-1">` with an accessible name, and the
+    surface carries its id, `role`, `aria-modal`, `aria-labelledby`,
+    `aria-describedby` and `tabindex="-1"`. `html/src/js/_tt/dialog.js` binds to
+    exactly those names and writes `data-state`, `hidden` and `inert` onto them;
+    the template writes none of the three. Triggers are found through
+    `aria-controls`, which B6.1 obliged the markup to carry anyway, so `main.js`
+    names no control at all.
+
+    There is no `data-close-ms`: this theme has no exit (`ui.config.ts`
+    `motion.close: 0`), so the module holds nothing and the plate is gone on the
+    same tick focus returns.
+
+    Every class here is the recipe in `src/components/ui/dialog.tsx`, slot for
+    slot, and the two answers are the theme's `Button` composed by hand — the
+    React edition has a component for that and this one does not, which is the
+    whole of the difference between the editions on this part. -#}
+{% macro dialog(id, title, meta, description, body, discard, keep) %}
+<div data-part="dialog" hidden class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
+  <button type="button" data-part="dialog-scrim" tabindex="-1" aria-label="Close without answering" class="absolute inset-0 bg-[var(--scrim)]"></button>
+  <div id="{{ id }}" data-part="dialog-surface" role="alertdialog" aria-modal="true" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-note" tabindex="-1" class="relative flex max-h-full w-full max-w-md flex-col">
+    <div data-part="dialog-panel" data-tone="critical" class="flex min-h-0 flex-col overflow-hidden rounded-themed border border-accent-foreground bg-card">
+      <div data-part="dialog-header" class="flex items-start justify-between gap-5 border-b border-border px-6 py-6 sm:px-8">
+        <div data-part="dialog-title-group" class="flex min-w-0 flex-col gap-2">
+          <h2 id="{{ id }}-title" data-part="dialog-title" class="font-display type-d1 text-balance">{{ title }}</h2>
+          <p data-part="dialog-meta" class="font-mono type-label text-muted-foreground">{{ meta }}</p>
+          <p id="{{ id }}-note" data-part="dialog-description" class="max-w-md type-body text-muted-foreground">{{ description }}</p>
+        </div>
+        <button type="button" data-dialog-close class="ramp-quiet -mr-2 -mt-1 inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-themed px-3.5 type-small font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{{ icon("x", "size-4") }}<span class="font-mono type-label">Close</span></button>
+      </div>
+      <div data-part="dialog-body" class="min-h-0 flex-1 overflow-y-auto px-6 py-6 type-body text-muted-foreground sm:px-8">{{ body }}</div>
+      <div data-part="dialog-footer" class="flex flex-wrap items-center justify-end gap-3 border-t border-border bg-muted px-6 py-5 sm:px-8">
+        <button type="button" data-dialog-discard class="ramp-quiet inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-themed px-5 type-small font-medium text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{{ discard }}</button>
+        <button type="button" data-dialog-keep class="ramp-primary inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-themed px-5 type-small font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{{ keep }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endmacro %}

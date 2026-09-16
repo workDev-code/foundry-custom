@@ -1,0 +1,612 @@
+/* ============================================================================
+   Foundry — design tokens
+   ----------------------------------------------------------------------------
+   This file is the ONLY place a design decision lives. Every colour, the radius
+   language, the type scale and the type families route through these semantic
+   variables; the components consume them exclusively via semantic Tailwind
+   utilities (bg-background, text-muted-foreground, border-border,
+   rounded-themed, font-mono, …) and the small class layer at the foot of this
+   file (font-display, type-*, ramp-*), which is the theme's own scale surface.
+
+   Scoped twice on purpose (themes/CONTRACT.md):
+     :root        — standalone, when Foundry is the whole app
+     .tt-foundry  — embedded, when the marketplace preview wraps the theme
+
+   Contrast: every foreground/background pairing below is computed, not
+   eyeballed. The full verified table lives in
+   .claude/skills/check-quality/SKILL.md; the 2.0.0 recomputation lives in
+   ops/design/foundry-retrofit-2026-08-13.md and the 2.3.0 one (the whole
+   neutral ramp) in ops/design/foundry-ground-2026-08-14.md.
+
+   UNDERTONE — 243° (steel). 2.3.0 rotated the entire neutral ramp 155.3° off
+   the old 87.5° cream, in BOTH modes, at matched chroma (canvas C 0.0098 →
+   0.0092): same paper, opposite temperature. The coral below is now the only
+   warm thing in the theme, which is the point — cold-rolled stock, one hot
+   mark. Every neutral in both palettes sits within ±12° of 243° (231°–255°)
+   and clears the chroma-by-lightness floor: L ≥ 0.95 → C ≥ 0.008 ·
+   L 0.85–0.95 → C ≥ 0.015 · L 0.25–0.60 → C ≥ 0.020.
+
+   Exceptions, both deliberate and both recorded in the pass file: --card
+   (#ffffff, the sanctioned achromatic — "an inserted sheet on top of the
+   paper", and it reads warmer against a cool ground than it ever did against
+   cream) and --accent in both modes, which is not a neutral at all but the
+   spot's own wash (ADR-008) and therefore stays in the coral's hue family.
+
+   THE CORAL RULE — read this before using --primary as a text colour.
+   Foundry's coral (#e26d5a) is deliberately bright: it is the studio's voice,
+   not a utility colour. On the steel canvas it measures 3.04:1, which clears
+   WCAG AA for LARGE text (≥24px, or ≥18.66px bold) and nothing else — and it
+   drops below even that on the tinted surfaces (2.78:1 on --muted). So the
+   palette carries a second, darker coral in --accent-foreground (#a8412c,
+   ≥5.06:1 on every light surface). Display type and fills use --primary; links,
+   labels, small copy and focus rings use --accent-foreground / --ring. In dark
+   mode the lifted coral clears 6.85:1 everywhere and the restriction lifts.
+   This is Foundry's ONE sanctioned deviation, declared in AGENTS.md.
+
+   3.04 IS THE CEILING ON THIS CANVAS. The deviation clears its 3.0 floor by
+   1.3%, so any further darkening of --background fails the gate. A deeper
+   Foundry ground has to stop the hero span being text-primary first.
+
+   Consuming this file in a standalone project: your app's globals.css needs the
+   Tailwind bridge once (the marketplace already provides it, so it is NOT
+   repeated here — see themes/CONTRACT.md):
+
+     @theme inline {
+       --color-background: var(--background);
+       --color-foreground: var(--foreground);
+       --color-card: var(--card);
+       --color-card-foreground: var(--card-foreground);
+       --color-primary: var(--primary);
+       --color-primary-foreground: var(--primary-foreground);
+       --color-secondary: var(--secondary);
+       --color-secondary-foreground: var(--secondary-foreground);
+       --color-muted: var(--muted);
+       --color-muted-foreground: var(--muted-foreground);
+       --color-accent: var(--accent);
+       --color-accent-foreground: var(--accent-foreground);
+       --color-border: var(--border);
+       --color-ring: var(--ring);
+       --radius-themed: var(--radius);
+       --font-sans: var(--font-sans);
+       --font-mono: var(--font-mono);
+     }
+
+   The type ladder and the state ramp need no bridge entries: they ship as the
+   class layer at the foot of this file, so one import carries them.
+============================================================================ */
+
+:root,
+.tt-foundry {
+  /* Steel paper. Foundry is printed matter first; the page is the stock — and
+     from 2.3.0 the stock is cold-rolled, not cream.
+     L 0.9820 · C 0.0092 · H 242.8. The lightness is boxed on both sides and the
+     box is only 0.004 wide: 8-bit sRGB cannot hold C 0.008 at a blue hue above
+     L 0.982, and the coral's AA-large deviation fails below L 0.978. */
+  --background: #f4faff;
+  /* Graphite ink. L 0.2061 · C 0.0126 — 2.3.0 lifted C from 0.0075. */
+  --foreground: #13181d;
+
+  /* Cards are the only pure white: an inserted sheet on top of the paper. */
+  --card: #ffffff;
+  --card-foreground: #13181d;
+
+  /* The coral. Display type, fills, rules and marks — see THE CORAL RULE. */
+  --primary: #e26d5a;
+  /* State ramp, not alpha: ΔL +0.06 / +0.12 toward the ground at constant C/H.
+     Lifting rather than darkening is forced by --primary-foreground being a
+     deep brown — darkening would take the button label under 4.5:1, lifting
+     takes it from 5.50 to 6.91 to 8.56. --primary-active is chroma-clipped to
+     0.1247 because C 0.1498 is outside sRGB at L 0.79. */
+  --primary-hover: #f7806c;
+  --primary-active: #ff9a88;
+  /* Deep warm brown, not white: white on this coral is only 3.20:1. */
+  --primary-foreground: #2b120c;
+
+  /* Cool slate — ledger header rows, inactive pills, monogram tiles.
+     L 0.9372 · C 0.0160 (0.015 floor for the 0.85–0.95 band). */
+  --secondary: #e1ecf4;
+  /* L 0.3352 · C 0.0209 — clears the 0.020 floor. */
+  --secondary-foreground: #2e3841;
+
+  /* Muted paper — alternating section bands and de-emphasised copy.
+     L 0.9511 · C 0.0127. */
+  --muted: #e8f0f7;
+  /* L 0.4606 · C 0.0210. Body copy is the largest text area in the theme, so
+     it carries the undertone at the 0.020 floor rather than below it. */
+  --muted-foreground: #4e5a63;
+
+  /* Accent is the coral-TINTED SURFACE (highlighted ledger row, quote panel,
+     the CTA block); accent-foreground is the darker coral that carries small
+     text on any light surface. Use text-accent-foreground for coral links and
+     labels — text-primary is display-size only, and only on background/card.
+     accent_mode: monochrome-plus-spot — --accent is deliberately the same coral
+     family as --primary (ΔH 9.6°), a tinted surface rather than a second hue.
+     It is the ONE warm surface left in the light palette, and 2.3.0 left it
+     warm on purpose: it is the spot's own wash, not a neutral. */
+  --accent: #fbeae4;
+  --accent-foreground: #a8412c;
+
+  /* Hairlines. Foundry rules a lot of lines; they stay quiet on purpose.
+     L 0.8875 · C 0.0224. Chosen to hold the OLD 1.3286:1 step against the
+     canvas exactly — the ruled ledger is the signature, so the hairline's
+     weight is a relationship to preserve, not a lightness to copy. */
+  --border: #cedce8;
+  /* The boundary of a control the buyer can operate — NOT the ruled hairline.
+     L 0.5740 · C 0.0224 · H 243.8: the same steel as --border, lightness
+     dropped until it clears WCAG 1.4.11's 3:1 floor on every ground a field
+     ships on (card 4.39, page 4.17, muted 3.81, disabled 3.66).
+     Added 2026-08-18. Until then every input was bounded by --border at
+     1.16-1.40:1, so the field's edge was decoration pretending to be an
+     affordance. --border stays quiet on purpose: the ruled ledger is the
+     signature, and darkening it to fix the fields would have cost the theme
+     its face. Two roles, two tokens. */
+  --field-border: #6e7a85;
+  /* Focus rings must survive on every surface, so the ring is the darker
+     coral (5.06:1 at worst) rather than --primary (2.67:1 at worst). */
+  --ring: #a8412c;
+
+  /* The quiet raised surface: the undertone at C 0.0134, one step off the page.
+     It is the hover ground for every non-filled control, so hover is a surface
+     step rather than an alpha wash. */
+  --surface-tint: #eaf3fa;
+  /* Shadows carry the ink's hue, never neutral black (L 0.20 · C 0.030 · H 242). */
+  --shadow-color: #091823;
+  /* The veil under a modal layer, and the theme's only overlay ink. It is the
+     shadow's colour rather than a neutral black for the same reason the shadow
+     is: a grey wash over steel paper reads brown, and the one thing Foundry
+     cannot afford is an accidental second warm. 78% was arrived at by looking
+     at the plate over `/components`, the busiest route in the theme: at 58% the
+     display headings behind it were still competing for the reading eye, and
+     the plate has no shadow to win with — see `ui/dialog.tsx`. The veil IS the
+     elevation here, so it has to carry the whole separation.
+     There is no scrim on an IMAGE anywhere in this theme and there never will
+     be: no type sits over a plate (ui/plate.tsx), which is why this token
+     arrived with the dialog and not with the photography. */
+  --scrim: color-mix(in oklab, var(--shadow-color) 78%, transparent);
+
+  /* Near-square. Editorial confidence comes from the type, not the corners. */
+  --radius: 0.25rem;
+
+  /* --------------------------------------------------------------------------
+     TYPEFACES — three shipped roles, loaded by src/fonts.ts.
+     Each token names the next/font variable first and keeps the metric-adjusted
+     system stack as its tail, so nothing reflows while the woff2 arrives.
+     --font-sans is retained as the alias of --font-text: it is what the Tailwind
+     bridge maps to `font-sans`, and every theme component that is not display
+     or mono inherits it from the page wrapper.
+  -------------------------------------------------------------------------- */
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia,
+    "Times New Roman", serif;
+  --font-text: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, "SF Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* --------------------------------------------------------------------------
+     TYPE SCALE — ratio 1.500 (editorial/brand, themes/CONTRACT.md).
+     Display ladder anchored at 1.5rem: 1.5 · 2.25 · 3.375 · 5.0625rem.
+     Tracking is a property of the STEP, not a class an author picks — that is
+     what stops one −0.05em value from serving both a 20px wordmark and an 81px
+     headline. d3/d4 are fluid; both reach their ceiling before 1280.
+  -------------------------------------------------------------------------- */
+  --text-d1: 1.5rem;
+  --leading-d1: 1.25;
+  --tracking-d1: -0.01em;
+
+  --text-d2: 2.25rem;
+  --leading-d2: 1.2;
+  --tracking-d2: -0.01em;
+
+  --text-d3: clamp(2.25rem, 1.5rem + 3.75vw, 3.375rem);
+  --leading-d3: 1.1;
+  --tracking-d3: -0.02em;
+
+  --text-d4: clamp(2.75rem, 1.75rem + 5vw, 5.0625rem);
+  --leading-d4: 1.05;
+  --tracking-d4: -0.03em;
+
+  /* UI ladder — near-fixed, because readability is not a personality. */
+  --text-lead: 1.125rem;
+  --leading-lead: 1.6;
+  --text-body: 1rem;
+  --leading-body: 1.55;
+  --text-small: 0.875rem;
+  --leading-small: 1.45;
+  --text-caption: 0.75rem;
+  --leading-caption: 1.4;
+  /* Uppercase mono slugs at 12px open up rather than tighten. */
+  --tracking-label: 0.08em;
+
+  /* Display weight. Dark drops one step — light-on-dark always reads heavier. */
+  --display-weight: 600;
+  /* Tracked-out 12px slugs hold together at medium, not regular. */
+  --label-weight: 500;
+
+  /* --------------------------------------------------------------------------
+     MOTION — near-static (see AGENTS.md § Motion personality). One class only:
+     micro feedback. Nothing enters, nothing moves ambiently, print is placed.
+  -------------------------------------------------------------------------- */
+  --duration-feedback: 150ms;
+  --ease-feedback: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ----------------------------------------------------------------------------
+   Dark — ink and cold ash, not an inverted grey. 2.3.0 rotated this palette
+   with the light one; leaving dark warm while the paper went steel would have
+   made Foundry two themes wearing one name. Every token keeps its OKLCH L
+   exactly and takes the 243° undertone, which also closes the 2.0.0 exception:
+   the dark canvas and card sat at 59.0° / 60.8°, outside the ±12° box, and now
+   sit at 237.6° / 243.6°, inside it for the first time.
+
+   --accent stays warm. It is the spot's own wash (ADR-008), not a neutral, and
+   against cold ash it now reads as what it is: the one heated surface.
+
+   The coral lifts far enough here to carry small text as well as display type
+   (6.85:1 on the worst surface), so the light-mode restriction on text-primary
+   does not apply.
+---------------------------------------------------------------------------- */
+.dark,
+.tt-foundry.dark {
+  /* L 0.1779 · C 0.0125 · H 237.6. */
+  --background: #0c1216;
+  /* L 0.9472 · C 0.0162 — clears the 0.015 floor. */
+  --foreground: #e5eff8;
+
+  /* L 0.2139 · C 0.0134. */
+  --card: #141a1f;
+  --card-foreground: #e5eff8;
+
+  --primary: #f2917a;
+  /* Toward the ground is downward here: ΔL −0.06 / −0.12 at constant C/H. */
+  --primary-hover: #dd7e68;
+  --primary-active: #c96c56;
+  --primary-foreground: #2b0f07;
+
+  /* L 0.2536 · C 0.0217. */
+  --secondary: #19242c;
+  /* L 0.9002 · C 0.0206. */
+  --secondary-foreground: #d3e0eb;
+
+  /* L 0.2345 · C 0.0141. */
+  --muted: #181f24;
+  /* L 0.7043 · C 0.0245. */
+  --muted-foreground: #93a2ae;
+
+  --accent: #2c1d17;
+  --accent-foreground: #f6a88f;
+
+  /* L 0.3148 · C 0.0220 — holds the old 1.46:1 hairline step exactly. */
+  --border: #28333c;
+  /* L 0.5440 · C 0.0220 · H 243.2 — the dark mapping of the control boundary.
+     card 3.55, page 3.82, muted 3.37, disabled 3.20. Verified independently of
+     light: an accessible light token is not evidence for its dark twin. */
+  --field-border: #65727c;
+  --ring: #f2917a;
+
+  /* L 0.2430 · C 0.0140. */
+  --surface-tint: #1a2126;
+  /* L 0.1231 · C 0.0232 · H 240.5 — the ink's hue, never neutral black. */
+  --shadow-color: #01070e;
+  /* Verified independently of light, like every other pair here. The dark
+     ground is already near-black, so the light mix would have separated
+     nothing; 88% is where the cold-ash sections behind the plate stop competing
+     with the card's own edge. */
+  --scrim: color-mix(in oklab, var(--shadow-color) 88%, transparent);
+
+  --radius: 0.25rem;
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia,
+    "Times New Roman", serif;
+  --font-text: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, "SF Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 600 → 500. Light-on-dark blooms; the display face gives the step for free. */
+  --display-weight: 500;
+  --label-weight: 400;
+
+  /* --------------------------------------------------------------------------
+     TYPE SCALE — repeated verbatim, not inherited. The marketplace preview
+     loads every theme's stylesheet on one origin, so a sibling theme's bare
+     `.dark { --text-d4: … }` block matches this wrapper too; only the
+     two-class `.tt-foundry.dark` selector outranks it.
+     Display ladder anchored at 1.5rem: 1.5 · 2.25 · 3.375 · 5.0625rem.
+     Tracking is a property of the STEP, not a class an author picks — that is
+     what stops one −0.05em value from serving both a 20px wordmark and an 81px
+     headline. d3/d4 are fluid; both reach their ceiling before 1280.
+  -------------------------------------------------------------------------- */
+  --text-d1: 1.5rem;
+  --leading-d1: 1.25;
+  --tracking-d1: -0.01em;
+
+  --text-d2: 2.25rem;
+  --leading-d2: 1.2;
+  --tracking-d2: -0.01em;
+
+  --text-d3: clamp(2.25rem, 1.5rem + 3.75vw, 3.375rem);
+  --leading-d3: 1.1;
+  --tracking-d3: -0.02em;
+
+  --text-d4: clamp(2.75rem, 1.75rem + 5vw, 5.0625rem);
+  --leading-d4: 1.05;
+  --tracking-d4: -0.03em;
+
+  /* UI ladder — near-fixed, because readability is not a personality. */
+  --text-lead: 1.125rem;
+  --leading-lead: 1.6;
+  --text-body: 1rem;
+  --leading-body: 1.55;
+  --text-small: 0.875rem;
+  --leading-small: 1.45;
+  --text-caption: 0.75rem;
+  --leading-caption: 1.4;
+  /* Uppercase mono slugs at 12px open up rather than tighten. */
+  --tracking-label: 0.08em;
+
+  /* --------------------------------------------------------------------------
+     MOTION — repeated for the same reason as the scale above.
+  -------------------------------------------------------------------------- */
+  --duration-feedback: 150ms;
+  --ease-feedback: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ============================================================================
+   THE CLASS LAYER — the theme's own scale and state surface.
+
+   Why this exists, stated plainly: the marketplace's `@theme inline` bridge is
+   the marketplace's file and maps colour, radius and the two font families
+   only. A theme therefore has no mechanism to emit `text-d4` or
+   `hover:bg-primary-hover` as Tailwind utilities, and the alternative — bare
+   `text-5xl` and `hover:bg-primary/90` — is exactly what themes/CONTRACT.md
+   bans. These classes are the token surface, not component styling: each one
+   sets scale, tracking, weight or a state colour, and nothing else. They ship
+   with the file, so a standalone buyer gets them from the same import.
+
+   The whole layer sits in `@layer components`, and that is load-bearing rather
+   than tidy. **Unlayered CSS beats every `@layer` in the cascade**, regardless
+   of specificity — so an unlayered `.type-caption` or `.ramp-quiet` would
+   silently outrank a Tailwind utility on the same element, and no static
+   capture would show it. Inside `components`, Tailwind's `utilities` layer
+   still wins, which is the relationship every component in this theme assumes:
+   the class says the resting value, the utility says the state.
+
+   That relationship is also why `.ramp-card` exists. A quiet control on a card
+   ground used to be `bg-card ramp-quiet`, which puts the resting value in
+   `utilities` and the hover value in `components` — the wrong way round, so
+   the utility won at every moment and the hover tint never painted. One class
+   owns both values instead, and nothing on the element competes with it.
+
+   The `:root` / `.tt-foundry` token blocks above stay UNLAYERED on purpose:
+   custom properties are inherited values, not declarations competing with
+   utilities, and layering them would put them behind another theme's unlayered
+   block on the shared preview origin.
+============================================================================ */
+
+@layer components {
+  /* The display role. Family and weight together, so no component picks either. */
+  .font-display,
+  .tt-foundry .font-display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-synthesis-weight: none;
+  }
+
+  /* Display ladder. `font-optical-sizing: auto` (the initial value) drives
+     Fraunces' opsz axis from the rendered size, which is the whole reason for
+     choosing a face that has one. SOFT stays at 0; WONK — the letterpress
+     irregularity — is switched on only where the type is genuinely display size. */
+  .type-d1,
+  .tt-foundry .type-d1 {
+    font-size: var(--text-d1);
+    line-height: var(--leading-d1);
+    letter-spacing: var(--tracking-d1);
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+  }
+
+  .type-d2,
+  .tt-foundry .type-d2 {
+    font-size: var(--text-d2);
+    line-height: var(--leading-d2);
+    letter-spacing: var(--tracking-d2);
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+  }
+
+  .type-d3,
+  .tt-foundry .type-d3 {
+    font-size: var(--text-d3);
+    line-height: var(--leading-d3);
+    letter-spacing: var(--tracking-d3);
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+  }
+
+  .type-d4,
+  .tt-foundry .type-d4 {
+    font-size: var(--text-d4);
+    line-height: var(--leading-d4);
+    letter-spacing: var(--tracking-d4);
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+  }
+
+  /* d3 only reaches its 54px ceiling at 800px; WONK joins it there. */
+  @media (min-width: 50rem) {
+    .type-d3,
+    .tt-foundry .type-d3 {
+      font-variation-settings: "SOFT" 0, "WONK" 1;
+    }
+  }
+
+  /* UI ladder. */
+  .type-lead,
+  .tt-foundry .type-lead {
+    font-size: var(--text-lead);
+    line-height: var(--leading-lead);
+  }
+
+  .type-body,
+  .tt-foundry .type-body {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .type-small,
+  .tt-foundry .type-small {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+  }
+
+  .type-caption,
+  .tt-foundry .type-caption {
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+  }
+
+  /* The printer's slug: 12px mono, uppercase, opened out. One class carries the
+     size, the case and the tracking so no author sets tracking-widest by hand. */
+  .type-label,
+  .tt-foundry .type-label {
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+    letter-spacing: var(--tracking-label);
+    font-weight: var(--label-weight);
+    text-transform: uppercase;
+  }
+
+  /* The cast slug — the team plate. Initials set AT plate scale in the display
+     face and optically cropped hard against two edges, so the plate is type
+     rather than a box containing type. Sized in container units, so one rule
+     holds at every column count. */
+  .type-slug,
+  .tt-foundry .type-slug {
+    font-size: 72cqw;
+    line-height: 0.7;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+    transform: translate(-0.045em, 0.06em);
+  }
+
+  /* Hanging punctuation on the pull quote: the opening “ sits outside the
+     measure so line 1 aligns optically with lines 2–n. Done with a negative
+     indent rather than `hanging-punctuation`, which only Safari implements. */
+  .hang-quote,
+  .tt-foundry .hang-quote {
+    text-indent: -0.42em;
+  }
+
+  /* ----------------------------------------------------------------------------
+     State ramp. Replaces alpha-modified colour states (`hover:bg-primary/90`
+     moves L, C and H at once); the ramp moves lightness only.
+  ---------------------------------------------------------------------------- */
+  .ramp-primary,
+  .tt-foundry .ramp-primary {
+    background-color: var(--primary);
+    transition-property: background-color;
+    transition-duration: var(--duration-feedback);
+    transition-timing-function: var(--ease-feedback);
+  }
+
+  .ramp-primary:hover,
+  .tt-foundry .ramp-primary:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .ramp-primary:active,
+  .tt-foundry .ramp-primary:active {
+    background-color: var(--primary-active);
+  }
+
+  /* The quiet control: bordered buttons, nav chips, menu rows, summaries.
+     Transparent at rest — the ground it sits on shows through. */
+  .ramp-quiet,
+  .tt-foundry .ramp-quiet {
+    transition-property: background-color, color;
+    transition-duration: var(--duration-feedback);
+    transition-timing-function: var(--ease-feedback);
+  }
+
+  .ramp-quiet:hover,
+  .tt-foundry .ramp-quiet:hover {
+    background-color: var(--surface-tint);
+  }
+
+  .ramp-quiet:active,
+  .tt-foundry .ramp-quiet:active {
+    background-color: var(--muted);
+  }
+
+  /* The same quiet ramp, on a card ground. Rest and state are one class on
+     purpose: see the layer note at the top of this block. */
+  .ramp-card,
+  .tt-foundry .ramp-card {
+    background-color: var(--card);
+    transition-property: background-color, color;
+    transition-duration: var(--duration-feedback);
+    transition-timing-function: var(--ease-feedback);
+  }
+
+  .ramp-card:hover,
+  .tt-foundry .ramp-card:hover {
+    background-color: var(--surface-tint);
+  }
+
+  .ramp-card:active,
+  .tt-foundry .ramp-card:active {
+    background-color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ramp-primary,
+    .ramp-quiet,
+    .ramp-card,
+    .tt-foundry .ramp-primary,
+    .tt-foundry .ramp-quiet,
+    .tt-foundry .ramp-card {
+      transition-duration: 0s;
+    }
+  }
+
+  /* The one shadow in the theme (the mobile menu popover), carrying the ink hue
+     rather than a neutral black — the cheapest generated tell on a warm ground. */
+  .shadow-sheet,
+  .tt-foundry .shadow-sheet {
+    box-shadow:
+      0 1px 2px color-mix(in oklab, var(--shadow-color) 8%, transparent),
+      0 10px 24px -6px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ---- motion ----
+   Foundry's whole motion surface, and it is one property.
+
+   The theme is near-static by declaration: print is placed, not moved. There
+   are no keyframes here and there is nothing to stop under reduced motion but
+   a colour ramp — that is the point, not an omission. The 2026-08-22 audit
+   (ops/design/foundry-motion-2026-08-22.md) walked all 27 transitions.dev
+   recipes and adopted none: a disclosure that tweens its height, an icon that
+   cross-fades or an arrow whose arms spread each replace a state that IS with a
+   state that ARRIVES, which is the one thing this personality refuses.
+
+   What the audit did fix is `transition-colors`. Tailwind expands it to seven
+   properties, and one of them is `outline-color` — so every footer link faded
+   its focus ring up over 150ms, against the floor that says focus indication is
+   instant and never transitioned. `.foundry-ink` is the enumerated replacement:
+   colour, and nothing else. The state ramps above already enumerate
+   (`background-color, color`) and are clean.
+---------------------------------------------------------------------------- */
+.foundry-ink,
+.tt-foundry .foundry-ink {
+  transition-property: color;
+  transition-duration: var(--duration-feedback);
+  transition-timing-function: var(--ease-feedback);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foundry-ink,
+  .tt-foundry .foundry-ink {
+    transition-duration: 0s;
+  }
+}

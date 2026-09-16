@@ -1,0 +1,17 @@
+{% from "components/icons.html" import icon %}
+{# The printed index toggles with + and −, matching the React edition's canon:
+   a shape change, no transition, so open state is never carried by colour or
+   motion alone. The row itself is the target, so it takes the quiet ramp — the
+   theme's one feedback class — and the vertical padding moved from the
+   <details> onto the <summary> so the ramp's tint covers the whole row rather
+   than a strip the height of the question.
+
+   The three `data-part` names are `ui/accordion-disclosure`'s and are
+   library-owned. `html/src/js/_tt/accordion-disclosure.js` binds to them and
+   adds the one row a native <details> does not give: Escape from inside the
+   answer collapses it and returns focus to the question, and a row inside a row
+   closes only the inner one. Everything else here still works with the script
+   switched off, which is why the element stays what it was. #}
+<div class="mt-10 border-t border-border">
+  {% for item in faqs %}<details data-part="accordion-disclosure" class="group border-b border-border"><summary data-part="accordion-disclosure-trigger" class="ramp-quiet flex cursor-pointer list-none items-center justify-between gap-5 rounded-themed py-5 font-display type-d1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"><span data-part="accordion-disclosure-label">{{ item.question }}</span><span data-part="accordion-disclosure-marker" class="flex shrink-0 text-muted-foreground">{{ icon("plus", "size-5 group-open:hidden") }}{{ icon("minus", "size-5 hidden group-open:block") }}</span></summary><div data-part="accordion-disclosure-region" class="mt-4 max-w-2xl pb-5 type-body text-muted-foreground"><p>{{ item.answer }}</p></div></details>{% endfor %}
+</div>
