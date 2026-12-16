@@ -4,10 +4,10 @@ import { Container } from "./ui/container";
 import { Eyebrow } from "./ui/badge";
 
 const facts = [
-  { label: "Founded", value: "2016", note: "Arch 41, Bermondsey" },
-  { label: "Studio", value: "12 people", note: "four projects at a time" },
-  { label: "Engagements", value: "4–12 weeks", note: "fixed price, not day rate" },
-  { label: "Next opening", value: "November", note: "two slots left" },
+  { label: "Khu vực", value: "TP.HCM", note: "Làm việc trực tiếp và online" },
+  { label: "Khách hàng", value: "Doanh nghiệp", note: "Vừa và nhỏ, cá nhân kinh doanh" },
+  { label: "Báo giá", value: "Theo yêu cầu", note: "Sau khi tìm hiểu phạm vi" },
+  { label: "Quy trình", value: "Rõ ràng", note: "Tư vấn, báo giá, triển khai, bàn giao" },
 ];
 
 type HeroProps = {
@@ -40,25 +40,27 @@ export function Hero({ headingLevel = 1 }: HeroProps) {
           the colophon strip still closes the band rather than butting the
           client row. */}
       <Container className="pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
-        <Eyebrow>Brand &amp; digital studio</Eyebrow>
+        <Eyebrow>We build digital experiences</Eyebrow>
 
         <Heading className="mt-10 font-display type-d4 text-foreground">
-          Brands that <span className="text-primary">carry weight.</span>
+          Website chuyên nghiệp cho <span className="text-primary">doanh nghiệp đang phát triển.</span>
         </Heading>
 
         <div className="mt-12 grid gap-8 border-t border-border pt-10 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-16">
           <p className="max-w-2xl type-lead text-muted-foreground">
-            We make identities, design systems and websites for companies that
-            have outgrown the logo a founder drew in a hurry.
+            Từ website giới thiệu doanh nghiệp đến nền tảng bán hàng, chúng tôi
+            giúp bạn biến ý tưởng thành giải pháp trực tuyến phù hợp với mục tiêu
+            kinh doanh. Thiết kế theo nhu cầu thực tế, tối ưu trên điện thoại, và
+            hỗ trợ triển khai đến khi bàn giao.
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <ButtonLink href="/contact" size="lg">
-              Start a project
+              Yêu cầu tư vấn dự án
               <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/services" variant="secondary" size="lg">
-              See the ledger
+              Khám phá dịch vụ
             </ButtonLink>
           </div>
         </div>

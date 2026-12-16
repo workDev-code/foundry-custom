@@ -5,11 +5,11 @@ import { FoundryMark } from "./ui/icons";
 import { ModeToggle } from "./ui/mode-toggle";
 
 const nav = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Studio", href: "/team" },
-  { label: "Journal", href: "/journal" },
-  { label: "Contact", href: "/contact" },
+  { label: "Dự án", href: "/work" },
+  { label: "Dịch vụ", href: "/services" },
+  { label: "Về chúng tôi", href: "/team" },
+  { label: "Kiến thức", href: "/journal" },
+  { label: "Liên hệ", href: "/contact" },
 ];
 
 /**
@@ -44,12 +44,12 @@ export function SiteHeader() {
         >
           <FoundryMark className="size-6 text-primary" />
           <span data-brand-name className="font-display type-d1">
-            Foundry
+            [TÊN STUDIO]
           </span>
-          <span className="sr-only">, a brand and digital studio</span>
+          <span className="sr-only">, studio thiết kế website</span>
         </a>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Chính" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item.href}>
@@ -75,14 +75,14 @@ export function SiteHeader() {
               aria-hidden="true"
               className="size-1.5 rounded-full bg-primary"
             />
-            Booking from November
+            Tư vấn dự án mới
           </span>
 
           <ModeToggle />
 
           <div className="hidden md:block">
             <ButtonLink href="/contact" size="sm">
-              Start a project
+              Nhận tư vấn
             </ButtonLink>
           </div>
 
@@ -91,7 +91,7 @@ export function SiteHeader() {
               wrong one at 1280. */}
           <div className="lg:hidden">
             <NavDisclosure summary="Menu">
-              <nav aria-label="Mobile">
+              <nav aria-label="Di động">
                 <ul className="flex flex-col">
                   {nav.map((item) => (
                     <li key={item.href}>
@@ -111,10 +111,10 @@ export function SiteHeader() {
                     aria-hidden="true"
                     className="size-1.5 rounded-full bg-primary"
                   />
-                  Booking from November
+                  Tư vấn dự án mới
                 </p>
                 <ButtonLink href="/contact" size="sm" className="w-full">
-                  Start a project
+                  Nhận tư vấn
                 </ButtonLink>
               </div>
             </NavDisclosure>

@@ -69,10 +69,45 @@ export const plexMono = localFont({
 });
 
 /**
+ * Vietnamese fallbacks. The Latin faces above carry no Vietnamese precomposed
+ * letters (ă, đ, ơ, ư, the tone-marked vowels), so each family gets a Vietnamese
+ * subset as a second face in its stack. The browser falls back per character,
+ * so Latin text keeps the primary face and only Vietnamese glyphs use these.
+ * Subsets are from Fontsource (OFL 1.1), keeping the variable axes.
+ */
+export const frauncesVi = localFont({
+  src: "./fonts/Fraunces-Vietnamese.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-fraunces-vi",
+  adjustFontFallback: false,
+});
+
+export const archivoVi = localFont({
+  src: "./fonts/Archivo-Vietnamese.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-archivo-vi",
+  adjustFontFallback: false,
+});
+
+export const plexMonoVi = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-Vietnamese-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-Vietnamese-Medium.woff2", weight: "500", style: "normal" },
+  ],
+  display: "swap",
+  variable: "--font-plex-mono-vi",
+  adjustFontFallback: false,
+});
+
+/**
  * The one load-bearing export (ops/design/fonts-enablement-2026-08-13.md): a
  * single space-separated string of the `next/font` variable classNames. The
  * generated standalone layout puts it on `<html>`; the marketplace preview
  * appends it to the `.tt-foundry` wrapper, which is the same element that
  * declares the `--font-*` tokens, so the `var()` indirection resolves there.
  */
-export const fontClassName = `${fraunces.variable} ${archivo.variable} ${plexMono.variable}`;
+export const fontClassName = `${fraunces.variable} ${archivo.variable} ${plexMono.variable} ${frauncesVi.variable} ${archivoVi.variable} ${plexMonoVi.variable}`;

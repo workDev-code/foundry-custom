@@ -5,29 +5,29 @@ const columns = [
   {
     title: "Studio",
     links: [
-      { label: "Selected work", href: "/work" },
-      { label: "Services", href: "/services" },
-      { label: "The people", href: "/team" },
-      { label: "Journal", href: "/journal" },
-      { label: "Open roles", href: "/team#roles" },
+      { label: "Dự án", href: "/work" },
+      { label: "Dịch vụ", href: "/services" },
+      { label: "Về chúng tôi", href: "/team" },
+      { label: "Kiến thức", href: "/journal" },
+      { label: "Tuyển dụng", href: "/team#roles" },
     ],
   },
   {
-    title: "Services",
+    title: "Dịch vụ",
     links: [
-      { label: "Brand identity", href: "/services#ledger" },
-      { label: "Naming & verbal identity", href: "/services#ledger" },
-      { label: "Design systems", href: "/services#ledger" },
-      { label: "Websites", href: "/services#ledger" },
+      { label: "Thiết kế website doanh nghiệp", href: "/services#ledger" },
+      { label: "Thiết kế landing page", href: "/services#ledger" },
+      { label: "Website bán hàng", href: "/services#ledger" },
+      { label: "Web application", href: "/services#ledger" },
     ],
   },
   {
-    title: "Contact",
+    title: "Liên hệ",
     links: [
-      { label: "hello@foundry.studio", href: "mailto:hello@foundry.studio" },
-      { label: "+44 20 7946 0912", href: "tel:+442079460912" },
-      { label: "Arch 41, Bermondsey", href: "/contact#arch" },
-      { label: "New business enquiries", href: "/contact" },
+      { label: "[Email của studio]", href: "/contact" },
+      { label: "[Số điện thoại / Zalo]", href: "/contact" },
+      { label: "TP. Hồ Chí Minh", href: "/contact#arch" },
+      { label: "Gửi yêu cầu tư vấn", href: "/contact" },
     ],
   },
 ];
@@ -45,20 +45,20 @@ export function SiteFooter() {
               {/* The footer sits on bg-muted, so the mark uses the darker coral. */}
               <FoundryMark className="size-6 text-accent-foreground" />
               <span data-brand-name className="font-display type-d1">
-                Foundry
+                [TÊN STUDIO]
               </span>
             </a>
             <p className="mt-5 type-small text-muted-foreground">
-              A twelve-person brand and digital studio in a railway arch in
-              Bermondsey. Identities, design systems and the websites that carry
-              them. Four projects at a time, since 2016.
+              Studio thiết kế và phát triển website cho doanh nghiệp vừa và nhỏ
+              tại TP. Hồ Chí Minh. Tiếp nhận yêu cầu, tư vấn phạm vi và chịu trách
+              nhiệm triển khai.
             </p>
             <p className="mt-6 flex items-center gap-2 font-mono type-caption text-muted-foreground">
               <span
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-primary"
               />
-              Two slots open from November
+              Nhận tư vấn dự án mới
             </p>
           </div>
 
@@ -87,16 +87,16 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-baseline gap-x-4 gap-y-2 font-mono type-caption text-muted-foreground">
-            <span>© 2026 Foundry Studio Ltd. Registered in England, 09942310.</span>
+            <span>© 2026 [Tên pháp lý của studio]. Bảo lưu mọi quyền.</span>
             <a
               href="/legal"
               className="rounded-themed text-secondary-foreground foundry-ink underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-              Legal &amp; privacy
+              Điều khoản & bảo mật
             </a>
           </p>
           <p className="font-mono type-caption text-muted-foreground">
-            Set in Fraunces, Archivo and IBM Plex Mono. Made in Bermondsey, SE1.
+            Thiết kế tại TP. Hồ Chí Minh.
           </p>
         </div>
       </Container>

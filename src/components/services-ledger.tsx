@@ -4,82 +4,61 @@ import { ArrowLink } from "./ui/arrow-link";
 import { Container } from "./ui/container";
 import { SectionHeading } from "./ui/section-heading";
 
-const verityCase = getWorkCase("verity-health");
-
 type Service = {
   index: string;
   name: string;
+  /** Pricing is quoted per project, never a fixed table. */
   price: string;
   duration: string;
   summary: string;
   deliverables: string[];
-  /** One row is called out as the studio's most requested engagement. */
-  featured?: boolean;
-  /** Proof sits beside the claim it supports, not pooled at the page foot. */
-  proof?: { quote: string; name: string; role: string };
 };
 
 const services: Service[] = [
   {
     index: "01",
-    name: "Brand identity",
-    price: "from £8k",
-    duration: "4–6 weeks",
+    name: "Thiết kế website doanh nghiệp",
+    price: "Theo yêu cầu",
+    duration: "Theo phạm vi",
     summary:
-      "Wordmark, palette, a type system, and the rules that keep it honest after we leave.",
-    deliverables: ["Logotype", "Type & colour", "Guidelines"],
+      "Website giới thiệu công ty, thương hiệu, sản phẩm và năng lực kinh doanh, dành cho công ty vừa và nhỏ.",
+    deliverables: ["Thiết kế giao diện", "Tối ưu mobile", "Bàn giao"],
   },
   {
     index: "02",
-    name: "Naming & verbal identity",
-    price: "from £4k",
-    duration: "2–3 weeks",
+    name: "Thiết kế landing page",
+    price: "Theo yêu cầu",
+    duration: "Theo phạm vi",
     summary:
-      "A name that clears a trademark screen, and a voice that survives a legal review intact.",
-    deliverables: ["Longlist", "Screening", "Tone of voice"],
+      "Trang đích cho quảng cáo, giới thiệu sản phẩm hoặc dịch vụ, và thu thập khách hàng tiềm năng.",
+    deliverables: ["Thiết kế chuyển đổi", "Form nhận yêu cầu", "Đo lường"],
   },
   {
     index: "03",
-    name: "Design systems",
-    price: "from £14k",
-    duration: "6–8 weeks",
+    name: "Website bán hàng",
+    price: "Theo yêu cầu",
+    duration: "Theo phạm vi",
     summary:
-      "Tokens, components and documentation your engineers will actually open on a Tuesday.",
-    deliverables: ["Tokens", "Component library", "Handover"],
-    featured: true,
-    proof: {
-      quote:
-        "The design system paid for itself in a quarter. Our engineers stopped arguing about spacing and started shipping.",
-      name: "Dan Osei",
-      role: `VP Engineering, ${verityCase.client}`,
-    },
+      "Giới thiệu sản phẩm, quản lý danh mục và hỗ trợ quy trình đặt hàng cho shop và thương hiệu bán lẻ.",
+    deliverables: ["Danh mục sản phẩm", "Giỏ hàng", "Thanh toán"],
   },
   {
     index: "04",
-    name: "Websites",
-    price: "from £18k",
-    duration: "8–12 weeks",
+    name: "Web application",
+    price: "Theo yêu cầu",
+    duration: "Theo phạm vi",
     summary:
-      "Designed and built. Next.js and Tailwind, with a CMS your marketing team can hold.",
-    deliverables: ["Design", "Build", "CMS"],
+      "Hệ thống đặt lịch, quản lý, dashboard và ứng dụng web theo quy trình riêng của doanh nghiệp.",
+    deliverables: ["Phân tích nghiệp vụ", "Phát triển", "Tích hợp"],
   },
   {
     index: "05",
-    name: "Editorial & print",
-    price: "from £5k",
-    duration: "2–4 weeks",
+    name: "Bảo trì website",
+    price: "Theo gói",
+    duration: "Hàng tháng",
     summary:
-      "Reports, catalogues, and the annual that nobody in the building dreads laying out.",
-    deliverables: ["Art direction", "Layout", "Print management"],
-  },
-  {
-    index: "06",
-    name: "Studio retainer",
-    price: "£6k / month",
-    duration: "rolling",
-    summary:
-      "A day a week of the whole studio, for the year after launch. One month’s notice, either way.",
-    deliverables: ["Standing slot", "Priority queue", "Quarterly review"],
+      "Cập nhật nội dung, theo dõi lỗi, sao lưu và hỗ trợ kỹ thuật sau khi bàn giao.",
+    deliverables: ["Cập nhật", "Sao lưu", "Hỗ trợ"],
   },
 ];
 
@@ -130,31 +109,28 @@ export function ServicesLedger({ heading = "section" }: ServicesLedgerProps) {
     >
       {opensPage ? (
         <Container className="mb-10 sm:mb-12">
-          <Eyebrow>Services</Eyebrow>
+          <Eyebrow>Dịch vụ</Eyebrow>
           <h1 className="mt-8 max-w-4xl font-display type-d3 text-balance text-foreground">
-            Published prices, because you asked.
+            Mỗi dự án có một bài toán khác nhau.
           </h1>
           <p className="mt-8 max-w-2xl type-lead text-muted-foreground">
-            Six engagements, what each starts at, and how long it takes.
+            Các dịch vụ chính và cách chúng tôi tính chi phí: theo phạm vi thực tế, sau khi tìm hiểu nhu cầu.
           </p>
         </Container>
       ) : (
         <Container className="mb-14">
           <SectionHeading
-            eyebrow="Services"
-            title="Six things we do, and what they cost."
-            lead="Real starting prices, not ‘pricing on application’, fixed after a paid discovery."
-            action={<ArrowLink href="/services">How an engagement runs</ArrowLink>}
+            eyebrow="Dịch vụ"
+            title="Năm dịch vụ chính của studio."
+            lead="Chi phí được báo theo từng dự án sau khi tìm hiểu nhu cầu, phạm vi và ngân sách."
+            action={<ArrowLink href="/services">Quy trình báo giá</ArrowLink>}
           />
         </Container>
       )}
 
       <ol>
         {services.map((service, position) => (
-          <li
-            key={service.index}
-            className={service.featured ? "bg-accent" : undefined}
-          >
+          <li key={service.index}>
             <Container
               className={[
                 "grid gap-5 py-8 sm:py-10 lg:grid-cols-[3.5rem_1fr_16rem] lg:items-baseline lg:gap-10",
@@ -173,9 +149,6 @@ export function ServicesLedger({ heading = "section" }: ServicesLedgerProps) {
                   <Row className="font-display type-d2 text-foreground">
                     {service.name}
                   </Row>
-                  {service.featured ? (
-                    <Badge tone="solid">Most requested</Badge>
-                  ) : null}
                 </div>
                 <p className="mt-4 max-w-xl type-body text-muted-foreground">
                   {service.summary}
@@ -185,16 +158,6 @@ export function ServicesLedger({ heading = "section" }: ServicesLedgerProps) {
                     <li key={deliverable}>{deliverable}</li>
                   ))}
                 </ul>
-                {service.proof ? (
-                  <figure className="mt-6 max-w-xl border-t border-border pt-5">
-                    <blockquote className="type-body text-foreground">
-                      <p>&ldquo;{service.proof.quote}&rdquo;</p>
-                    </blockquote>
-                    <figcaption className="mt-3 font-mono type-label text-accent-foreground">
-                      {service.proof.name} · {service.proof.role}
-                    </figcaption>
-                  </figure>
-                ) : null}
               </div>
 
               <div className="flex items-baseline justify-between gap-4 lg:flex-col lg:items-end lg:gap-2">
@@ -212,9 +175,7 @@ export function ServicesLedger({ heading = "section" }: ServicesLedgerProps) {
 
       <Container>
         <p className="mt-8 max-w-2xl type-small text-muted-foreground">
-          Prices exclude VAT, print and third-party licences. Discovery is £2,400
-          and comes off the project fee if you go ahead. Charities and B Corps
-          pay 80%; we do not do spec work at any price.
+          Báo giá chưa bao gồm VAT và chi phí bên thứ ba (tên miền, hosting, phần mềm bản quyền). Chúng tôi không làm việc theo kiểu không có brief rõ ràng.
         </p>
       </Container>
     </section>

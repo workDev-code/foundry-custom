@@ -1,14 +1,11 @@
-import { ClientBand } from "../components/client-band";
 import { Cta } from "../components/cta";
 import { Hero } from "../components/hero";
 import { Manifesto } from "../components/manifesto";
-import { SelectedWork } from "../components/selected-work";
 import { ServicesLedger } from "../components/services-ledger";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
-import { Testimonial } from "../components/testimonial";
 
-/** Foundry — home. Pure composition; every design decision lives in theme.css. */
+/** [TÊN STUDIO] — trang chủ. Chỉ ghép section; thiết kế nằm trong theme.css. */
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
@@ -21,11 +18,8 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main" className="flex-1">
         <Hero />
-        <ClientBand />
-        <SelectedWork />
         <ServicesLedger />
         <Manifesto />
-        <Testimonial />
         <Cta />
       </main>
       <SiteFooter />
